@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PrankWare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f0f0f0;
+      color: #333;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .logo {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #3498db;
+      margin-bottom: 8px;
+      text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+    }
+    .tagline {
+      color: #555;
+      font-size: 1.2rem;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .intro h2 {
+      font-size: 2rem;
+      color: #3498db;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .intro p {
+      font-size: 1rem;
+      color: #666;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+    .warning {
+      background: #ffcc00;
+      border: 1px solid #e6b800;
+      border-radius: 6px;
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+      color: #333;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+    }
+    .warning .warning-icon {
+      color: #333;
+      margin-right: 8px;
+    }
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 50px;
+      background: #ffffff;
+      border-radius: 6px;
+      padding: 5px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .nav-btn {
+      padding: 12px 24px;
+      background: transparent;
+      border: none;
+      color: #333;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn.active {
+      background: #3498db;
+      color: #ffffff;
+    }
+    .nav-btn:hover:not(.active) {
+      color: #ffffff;
+      background: #2980b9;
+    }
+    .section {
+      margin-bottom: 60px;
+    }
+    .section h3 {
+      font-size: 1.6rem;
+      color: #3498db;
+      margin-bottom: 30px;
+      text-align: center;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .card:hover {
+      background: #f9f9f9;
+      transform: translateY(-3px);
+    }
+    .card h4 {
+      font-size: 1.2rem;
+      color: #3498db;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .card p {
+      color: #666;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .download-btn {
+      background: linear-gradient(90deg, #3498db, #5dade2);
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card2 {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .card2:hover {
+      background: #f9f9f9;
+      transform: translateY(-3px);
+    }
+    .card2 h4 {
+      font-size: 1.2rem;
+      color: #ec0000;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .card2 p {
+      color: #ff0000;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+    .download-btn:hover {
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transform: scale(1.05);
+    }
+    .hidden {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 40px 16px;
+      }
+      .logo {
+        font-size: 2.5rem;
+      }
+      .intro h2 {
+        font-size: 1.8rem;
+      }
+      .nav {
+        width: 100%;
+        flex-direction: column;
+      }
+      .nav-btn {
+        justify-content: center;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="logo"><img src="logo.png" alt=""></h1>
+      <p class="tagline">Harmless chaos for your friends</p>
+    </header>
+
+    <div class="intro">
+      <h2>What is PrankWare?</h2>
+      <p>
+        A collection of harmless, hacker-inspired prank scripts designed to confuse your friends, not destroy their systems.
+        Whether it's a spooky talking alert, mouse chaos, or a sudden terminal Rickroll, every prank here is 100% safe and 1000% hilarious.
+      </p>
+      <p>Made for Windows, macOS, and Linux — because no OS is safe from the troll army.</p>
+
+      <div class="warning">
+        <i class="fas fa-exclamation-triangle warning-icon"></i>
+        <strong>WARNING:</strong>
+        These aren't viruses, trojans, or malware. They don't harm your device, steal data, or brick anything.
+        But they might hurt someone's ego. Use responsibly.
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-btn active" onclick="showSection('windows')">
+        <i class="fab fa-windows"></i>
+        Windows
+      </button>
+      <button class="nav-btn" onclick="showSection('macos')">
+        <i class="fab fa-apple"></i>
+        macOS
+      </button>
+      <button class="nav-btn" onclick="showSection('linux')">
+        <i class="fab fa-linux"></i>
+        Linux
+      </button>
+    </nav>
+
+    <div class="section" id="windows">
+      <h3><i class="fab fa-windows"></i> Windows Pranks</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Mouse Mayhem</h4>
+          <p>Moves the mouse randomly every few seconds. Totally safe and annoying af.</p>
+          <a class="download-btn" href="windows/mouse.vbs" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>cdeject</h4>
+          <p>Opens Cd Ejecting Drive.</p>
+          <a class="download-btn" href="windows/cdeject.vbs" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Rickroll</h4>
+          <p>If you wanna rick roll your friends use this.</p>
+          <a class="download-btn" href="windows/gueswhat.bat" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Fake Messages</h4>
+          <p>Virus Detected Deleting.</p>
+          <a class="download-btn" href="windows/viruschecker.vbs" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Fake Virus Alert</h4>
+          <p>Pops up a scary but fake alert and also it includes low battery and more. Harmless and hilarious.</p>
+          <a class="download-btn" href="windows/fake.vbs" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card2">
+          <h4>Full Download</h4>
+          <p>Full Prank Virus in One Click.</p>
+          <a class="download-btn" href="windows.zip" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card2">
+          <h4>Solution</h4>
+          <p>Solution for Windows Virus.</p>
+          <a class="download-btn" href="windows/solution.mp4" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section hidden" id="macos">
+      <h3><i class="fab fa-apple"></i> macOS Pranks</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Dock Freekout</h4>
+          <p>Usually runs in a loop via Terminal. Just quit the Terminal and it stops immediately. Freaky fun.</p>
+          <a class="download-btn" href="mac/Dock_Freakout.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Talking Mac</h4>
+          <p>Ends after saying the line. If in a loop, just close Terminal.It just Talks</p>
+          <a class="download-btn" href="mac/Talking_Mac.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Random App Launcher</h4>
+          <p>Ends after saying the line. If in a loop, just close Terminal.</p>
+          <a class="download-btn" href="mac/Random_App_Launcher.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Fake Update Popup</h4>
+          <p> Just a simple popup — close it or end it with Cmd + Q.</p>
+          <a class="download-btn" href="mac/Fake_Update_Popup.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Terminal Rickroll</h4>
+          <p>Opens terminal and plays Rick Astley video. Legend.</p>
+          <a class="download-btn" href="mac/Terminal_Rickroll.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card2">
+          <h4>Full Download</h4>
+          <p>Full Prank Virus in One Click.</p>
+          <a class="download-btn" href="mac.zip" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card2">
+          <h4>Solution</h4>
+          <p>Solution for MAC OS Virus.</p>
+          <a class="download-btn" href="mac/solution.txt" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section hidden" id="linux">
+      <h3><i class="fab fa-linux"></i> Linux Pranks</h3>
+      <div class="cards">
+        <div class="card">
+          <h4>Spooky Popup</h4>
+          <p>Fake Virus Popup</p>
+          <a class="download-btn" href="linux/spooky_popup.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Creepy Say Command</h4>
+          <p> Makes your Linux speak something spooky using espeak. Stops after speaking once. No loops..</p>
+          <a class="download-btn" href="linux/talk_like_hacker.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Rickroll</h4>
+          <p>Opens the Rickroll video in your default browser.Just close the Browser Tab.</p>
+          <a class="download-btn" href="linux/terminal_rickroll.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Flip Screen</h4>
+          <p>Flips Screen 180 degrees.</p>
+          <a class="download-btn" href="linux/flip_screen.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card">
+          <h4>Fake folder</h4>
+          <p>Each of these scripts is a harmless fun prank meant for Linux systems (tested on most Debian/Ubuntu distros). Use responsibly</p>
+          <a class="download-btn" href="linux/fake_folders.sh" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+        <div class="card2">
+          <h4>Full Download</h4>
+          <p>Full Prank Virus in One Click.</p>
+          <a class="download-btn" href="linux.zip" download>
+            <i class="fas fa-download"></i> Download
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.getElementById(sectionId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.closest('.nav-btn').classList.add('active');
+    }
+  </script>
+</body>
+</html>
